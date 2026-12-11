@@ -1,63 +1,12 @@
 """Saved-file browser refresh before and after students implement the rules."""
 
-from pathlib import Path
-from queue import Empty, Queue
-import os
+from queue import Empty
 import re
-import shutil
-import subprocess
-import sys
-from threading import Thread
 
 import pytest
 from playwright.sync_api import Page, TimeoutError as PlaywrightTimeoutError, expect
 
 pytestmark = pytest.mark.e2e
-PROJECT = Path(__file__).resolve().parents[2]
-
-
-@pytest.fixture(name="launch_game")
-def fixture_launch_game(tmp_path, request):
-    """Launch the actual command on an OS-assigned port, and clean up on exit."""
-    for path in PROJECT.glob("*.py"):
-        shutil.copy2(path, tmp_path / path.name)
-    for folder in ("templates", "static"):
-        shutil.copytree(PROJECT / folder, tmp_path / folder)
-    output = Queue()
-    arguments = getattr(request, "param", [])
-    with subprocess.Popen(
-        [sys.executable, "run.py", *arguments],
-        cwd=tmp_path,
-        env={**os.environ, "PORT": "0", "PYTHONUNBUFFERED": "1"},
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-    ) as process:
-
-        def collect_output():
-            for line in process.stdout:
-                output.put(line)
-
-        Thread(target=collect_output, daemon=True).start()
-        logs = []
-        try:
-            while True:
-                try:
-                    line = output.get(timeout=15)
-                except Empty:
-                    pytest.fail("Local game did not start:\n" + "".join(logs))
-                logs.append(line)
-                address = re.search(r"Running on (http://127\.0\.0\.1:\d+)", line)
-                if address:
-                    break
-            yield tmp_path, address.group(1), output
-        finally:
-            process.terminate()
-            try:
-                process.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait(timeout=5)
 
 
 def test_saved_python_template_css_and_js_refresh_browser(page: Page, launch_game):

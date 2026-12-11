@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Last Post | Survival prototype</title>
+    <style>
+      html { color-scheme: dark; background: #000; }
+      body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+      button { padding: 1rem 2rem; border: 0; background: none; color: #fff; font: 2rem system-ui, sans-serif; cursor: pointer; }
+      button:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+      nav { position: absolute; top: 1.5rem; right: 1.5rem; left: 1.5rem; display: flex; justify-content: flex-end; gap: 1.25rem; flex-wrap: wrap; font: .9rem system-ui, sans-serif; }
+      nav a { color: #aeb8ad; text-decoration: none; }
+      nav a:hover { color: #fff; text-decoration: underline; }
+      nav a:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Account navigation"><a href="/login">Log in</a><a href="/signup">Create account</a><a href="/dashboard">Dashboard</a></nav>
+    <form action="{{ url_for('play') }}" method="get">
+      <button type="submit">Start</button>
+    </form>
+    {% if dev_refresh_revision is defined %}
+      <script src="{{ url_for('static', filename='dev-refresh.js') }}"
+              data-revision="{{ dev_refresh_revision }}"
+              data-endpoint="{{ url_for('refresh_revision') }}"
+              data-start="{{ url_for('index') }}"></script>
+    {% endif %}
+  </body>
+</html>

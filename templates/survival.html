@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111917">
+    <meta name="description" content="Explore an abandoned outpost as a first-person soldier. A survival game prototype.">
+    <title>Last Post | Survival prototype</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='survival/style.css') }}">
+    <script defer src="{{ url_for('static', filename='survival/start.js') }}"></script>
+  </head>
+  <body>
+    <main aria-label="Last Post first-person exploration game">
+      <canvas id="game-canvas" tabindex="0" aria-label="3D bunker viewed through your soldier's eyes"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="sr-only" aria-live="polite"><p id="control-status">Mouse to look · WASD to move · Esc to pause</p><span id="patrol-status">STANDBY</span><p id="round-banner" hidden>Round 1</p><p id="action-message" hidden></p><span id="health-status">2 / 2 HITS LEFT</span><span id="health-recovery" hidden></span><span id="reload-status">READY</span><div id="reload-meter" hidden><i id="reload-progress"></i></div></div>
+      <p id="point-gain" aria-live="polite" hidden></p>
+      <div id="wall-buy-prompt" class="wall-buy-prompt" role="status" hidden><kbd>E</kbd> <span id="wall-buy-label">Sten · 500</span></div>
+      <div id="repair-prompt" class="repair-prompt" role="status" hidden><kbd>E</kbd> <span id="repair-label">Repair board</span></div>
+      <div class="hud-bottom">
+        <div class="points-panel" aria-label="Round and points"><div id="round-display"><span id="round-number" aria-label="Round 1">Round 1</span></div><strong id="points" aria-label="Points">500</strong></div>
+        <div class="weapon-panel" aria-label="Equipped weapon and ammunition"><div id="inventory-count" aria-label="Carried weapons"></div><strong id="weapon-name">M1911</strong><div class="ammo-count"><strong id="ammo-loaded" aria-label="Loaded ammunition">8</strong><span class="ammo-divider">/</span><span id="ammo-reserve" aria-label="Reserve ammunition">32</span></div></div>
+      </div>
+      <section id="entry-overlay" class="entry-overlay" aria-labelledby="game-title">
+        <div class="entry-content">
+          <p id="entry-eyebrow" class="eyebrow">LAST POST</p>
+          <h1 id="game-title">Loading</h1>
+          <p id="entry-description" class="entry-description">Preparing the room…</p>
+          <button id="enter-room" type="button" hidden><span id="enter-label">Resume patrol</span></button>
+          <button id="reset-position" class="text-button" type="button" hidden>Reset position</button>
+          <div class="run-account" hidden>
+            <p id="run-save-status" role="status"></p>
+            <button id="retry-save" class="text-button" type="button" hidden>Retry saving result</button>
+            <a id="run-account-link" href="/login">Log in to save future runs</a>
+          </div>
+          <p class="pause-controls">WASD move · Mouse / drag look · Click / Space fire<br>R reload · E interact · 2 switch · Esc pause</p>
+          <p id="loading-status" role="status">Preparing the room…</p>
+        </div>
+      </section>
+      <noscript><p class="no-script">Enable JavaScript to explore this 3D room, then reload this page.</p></noscript>
+    </main>
+    {% if dev_refresh_revision is defined %}
+      <script src="{{ url_for('static', filename='dev-refresh.js') }}"
+              data-revision="{{ dev_refresh_revision }}"
+              data-endpoint="{{ url_for('refresh_revision') }}"
+              data-start="{{ url_for('index') }}"></script>
+    {% endif %}
+  </body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1010">
+    <title>Last Post | Your account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='survival/accounts.css') }}">
+    <script type="module" src="{{ url_for('static', filename='survival/accounts.js') }}"></script>
+  </head>
+  <body data-page="{{ page }}">
+    <div class="account-shell">
+      <header class="account-header">
+        <a class="wordmark" href="/">LAST POST<span>Survival</span></a>
+        <nav aria-label="Main navigation">
+          <a href="/play">Play</a>
+          <a href="/dashboard">Dashboard</a>
+          <a href="/account" data-signed-in hidden>Account</a>
+          <button class="quiet-button" id="logout" type="button" hidden>Log out</button>
+        </nav>
+      </header>
+
+      <main id="account-main" aria-busy="true">
+        <p id="page-status" class="page-status" role="status">Loading your account…</p>
+        <button id="retry-account" class="secondary-button" type="button" hidden>Try again</button>
+
+        <section class="auth-panel" id="signup-panel" aria-labelledby="signup-title" hidden>
+          <p class="eyebrow">YOUR NEXT RUN COUNTS</p>
+          <h1 id="signup-title">Create an account</h1>
+          <p class="intro">Keep your completed runs in a private dashboard.</p>
+          <form id="signup-form">
+            <label for="signup-name">Display name</label>
+            <input id="signup-name" name="display_name" autocomplete="nickname" minlength="2" maxlength="32" required>
+            <label for="signup-email">Email</label>
+            <input id="signup-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <label for="signup-password">Password</label>
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" aria-describedby="signup-password-help" required>
+            <p id="signup-password-help" class="field-help">Use at least 12 characters.</p>
+            <label for="signup-confirm">Confirm password</label>
+            <input id="signup-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+            <p class="form-status" id="signup-status" role="status"></p>
+            <button class="primary-button" type="submit">Create account</button>
+          </form>
+          <p class="alternate">Already have an account? <a href="/login">Log in</a></p>
+          <a class="guest-link" href="/play">Play as a guest</a>
+        </section>
+
+        <section class="auth-panel" id="login-panel" aria-labelledby="login-title" hidden>
+          <p class="eyebrow">BACK TO THE OUTPOST</p>
+          <h1 id="login-title">Log in</h1>
+          <p class="intro">Your saved runs are waiting.</p>
+          <form id="login-form">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+            <p class="form-status" id="login-status" role="status"></p>
+            <button class="primary-button" type="submit">Log in</button>
+          </form>
+          <p class="alternate">New here? <a href="/signup">Create an account</a></p>
+          <a class="guest-link" href="/play">Play as a guest</a>
+        </section>
+
+        <section id="dashboard-panel" aria-labelledby="dashboard-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">PRIVATE DASHBOARD</p><h1 id="dashboard-title">Your runs</h1><p class="intro" id="welcome-name"></p></div>
+            <a class="primary-button" href="/play">Start a run</a>
+          </div>
+          <div class="stats" aria-label="Your best results">
+            <div><span>Runs saved</span><strong id="runs-saved">0</strong></div>
+            <div><span>Best round</span><strong id="best-round">—</strong></div>
+            <div><span>Best points</span><strong id="best-points">—</strong></div>
+          </div>
+          <section class="history-panel" aria-labelledby="history-title">
+            <div class="history-heading"><h2 id="history-title">Run history</h2><p>Only you can see these results.</p></div>
+            <div id="empty-results" class="empty-results" hidden><p>No completed runs yet.</p><p>Play while logged in. Your result saves at Game Over.</p></div>
+            <div class="table-scroll" id="results-table-wrap" hidden>
+              <table><caption class="sr-only">Your latest completed survival runs</caption><thead><tr><th scope="col">Finished</th><th scope="col">Round</th><th scope="col">Points</th><th scope="col">Kills</th><th scope="col">Time</th></tr></thead><tbody id="results-body"></tbody></table>
+            </div>
+            <p class="history-note" id="history-note" hidden>Showing your latest 100 runs.</p>
+          </section>
+        </section>
+
+        <section id="account-panel" aria-labelledby="account-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h1 id="account-title">Account settings</h1><p class="intro" id="account-email"></p></div><a href="/dashboard">Back to dashboard</a></div>
+          <div class="settings-grid">
+            <section class="settings-card" aria-labelledby="name-title">
+              <h2 id="name-title">Display name</h2><p class="intro">Choose the name shown on your dashboard.</p>
+              <form id="profile-form"><label for="profile-name">Display name</label><input id="profile-name" name="display_name" autocomplete="nickname" minlength="2" maxlength="32" required><p id="profile-status" class="form-status" role="status"></p><button class="primary-button" type="submit">Save name</button></form>
+            </section>
+            <section class="settings-card" aria-labelledby="password-title">
+              <h2 id="password-title">Change password</h2><p class="intro">Other devices will be logged out after a change.</p>
+              <form id="password-form">
+                <label for="current-password">Current password</label><input id="current-password" name="current_password" type="password" autocomplete="current-password" maxlength="128" required>
+                <label for="new-password">New password</label><input id="new-password" name="new_password" type="password" autocomplete="new-password" minlength="12" maxlength="128" aria-describedby="new-password-help" required><p id="new-password-help" class="field-help">Use at least 12 characters.</p>
+                <label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+                <p id="password-status" class="form-status" role="status"></p><button class="primary-button" type="submit">Change password</button>
+              </form>
+            </section>
+          </div>
+        </section>
+      </main>
+      <footer class="account-footer">LAST POST <span>Keep surviving.</span></footer>
+    </div>
+    <noscript><p class="no-script">Enable JavaScript to manage your account. You can still <a href="/play">open the game</a>.</p></noscript>
+  </body>
+</html>
