@@ -8,3 +8,12 @@ htmlcov/
 .env.*
 .DS_Store
 *.pyc
+Play Last Post.lnk
+Stop Last Post.lnk
+/sites/
+node_modules/
+/dist/
+/instance/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal

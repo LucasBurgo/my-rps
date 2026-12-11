@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 import subprocess
 import sys
+import shutil
 
 PROJECT = Path(__file__).resolve().parent
 
@@ -40,6 +41,15 @@ def main() -> int:
             )
         )
     failures = []
+    print("\n--- JavaScript and hosted accounts: Node 24 ---", flush=True)
+    node = shutil.which("node")
+    if node is None:
+        print("Install Node 24 and run pnpm install --frozen-lockfile.", flush=True)
+        failures.append("JavaScript and hosted accounts")
+    else:
+        hosted = subprocess.run([node, "hosting/check.mjs"], cwd=PROJECT, check=False)
+        if hosted.returncode:
+            failures.append("JavaScript and hosted accounts")
     for label, arguments in checks:
         print(f"\n--- {label} ---", flush=True)
         result = subprocess.run(  # no shell: paths and arguments stay literal
