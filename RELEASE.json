@@ -1,7 +1,7 @@
 {
   "version": 5,
   "baseline_public_version": 3,
-  "source_commit": "cc76a53ce303f6405cf8cf73ddb8f5f833c67d8c",
+  "source_commit": "fb77b4cc297d34768a74f885e06e9fa3949e4cf8",
   "source_repository": "https://github.com/LucasBurgo/my-rps",
   "source_branch": "codex/creative-project-accounts",
   "release_tag": "last-post-v5",
