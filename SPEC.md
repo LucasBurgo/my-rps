@@ -600,3 +600,37 @@ Reject missing or extra fields, invalid UUIDs, and owner overrides.
   deployment `appgdep_6b1bfd61b0b88191a692d99915e0199c`. Its real guest-browser
   check passed Start, initial M1911 HUD, movement, shooting/reload, Garand wall
   purchase, switching, and pause/resume; that did not establish working signup.
+- **Selected demonstrated release: published version 5.** Sites confirmed
+  success at the unchanged [public game](https://last-post-survival-lucas.outstandingdisc3.chatgpt.site).
+  Hosting source: `15d41ea0a5761f2d8321552294de1f54bc4269cc`; saved version:
+  `appgprj_6b13a8d26bdc8191acff542911f752b7~appgver_d5a98415834481918eaed6c5d189c98c`;
+  deployment: `appgdep_6b1bff12727c8191ab1daee1ca5a3cb9`. Read-only schema
+  inspection confirms the live `DB` binding has users, sessions, results, and
+  rate-limit tables. Migration SQL remains unchanged; discovery paths are fixed.
+- Live version 5 verification passed actual signup, login/logout, private result
+  persistence, a 660-point duplicate-save retry, display-name editing, password
+  change, revocation of an older session, rejected old-password login, foreign
+  origin rejection, malformed-owner rejection, and isolation between two users.
+  Real Chromium forms passed signup/dashboard, settings, logout/login, a seeded
+  private 660-point history, and the anonymous dashboard guard without JavaScript
+  errors. Inspected the actual rendered dashboard and Game Over save status.
+- A separate real signed-in Chromium run started through the native Start
+  button, lost through the actual two-hit rule, saved automatically, and showed
+  exactly one private dashboard row. Its round 1, 500 points, zero kills, and
+  active seconds match the actual game state. This hosted journey is separate
+  from the local native 660-point/one-kill journey and the API-seeded history.
+- Corrected implementation source:
+  `fb77b4cc297d34768a74f885e06e9fa3949e4cf8`; provenance-record commit:
+  `ebd2e34bce81ec6e649a0f13cbcc5e46b0a10a85`.
+  [The version 5 PR CI run](https://github.com/LucasBurgo/my-rps/actions/runs/48795330624)
+  succeeded with the complete configured check, including **95 Python
+  non-browser, 145 Chromium, and 22 Node tests (262 total)**. Later record-only
+  Markdown updates do not change that tested implementation. The pinned
+  demonstration tag is `last-post-v5`; [RELEASE.json](RELEASE.json) connects
+  the public build to its GitHub source. No merge was performed.
+- Final source review found no remaining material defects. Project-source
+  whitespace checks passed. Vendored Three.js files remain byte-identical to
+  0.180.0 upstream; its original whitespace is preserved. Runtime databases,
+  test accounts, credentials, generated builds, and local preview artifacts are
+  excluded from Git. The generated Worker includes the bundled password
+  library's complete MIT notice.

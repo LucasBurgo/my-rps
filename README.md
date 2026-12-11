@@ -4,14 +4,21 @@
 [Last Post](https://last-post-survival-lucas.outstandingdisc3.chatgpt.site).
 It runs independently of this laptop; visitors need a desktop browser with
 WebGL 2 and keyboard/mouse, with no PowerShell or Python setup. The hosted
-edition is a published snapshot; future local changes need another export and
+edition is a published snapshot; future local changes need another build and
 publication to appear at that same link.
 
-The verified public baseline is **version 3**, including the latest finger and
-weapon-handling polish recorded in [FPS-011](SPEC.md#fps-011-continuous-fingers-and-weapon-specific-handling).
-**Version 5** is the account-enabled release being prepared from this repository.
-Its release evidence must identify the tested source and successful deployment
-before it replaces version 3 as the demonstrated version. The version 4 account candidate was rejected by the live signup check; its migration packaging is corrected in version 5.
+**Demonstrated release: published version 5**, with signup, login/logout,
+private saved results, display-name editing, and password changes. It preserves
+the verified version 3 game and hand/weapon polish. Version 4 was rejected by
+the live signup check; version 5 corrects migration packaging and passes the
+live account and gameplay checks.
+
+Use the [version 5 source and tests](https://github.com/LucasBurgo/my-rps/tree/last-post-v5)
+for the demonstration. [RELEASE.json](RELEASE.json) pins the implementation
+source; [SPEC.md](SPEC.md#accounts-001-private-accounts-and-saved-fps-results)
+records checks, CI, and the exact saved Site version/deployment. The FPS source
+is also available in [draft PR #3](https://github.com/LucasBurgo/my-rps/pull/3);
+the archived RPS foundation remains on `main` until that PR is merged.
 
 The default launcher now opens **Last Post**, its own game with a start screen.
 On this Windows laptop, double-click **Play Last Post** on the desktop. It starts
