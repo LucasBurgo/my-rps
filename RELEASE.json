@@ -1,0 +1,12 @@
+{
+  "version": 4,
+  "baseline_public_version": 3,
+  "source_commit": "cc76a53ce303f6405cf8cf73ddb8f5f833c67d8c",
+  "source_repository": "https://github.com/LucasBurgo/my-rps",
+  "source_branch": "codex/creative-project-accounts",
+  "release_tag": "last-post-v4",
+  "public_url": "https://last-post-survival-lucas.outstandingdisc3.chatgpt.site",
+  "validation_command": "python check.py",
+  "account_storage": "Cloudflare D1; local Flask accounts use separate SQLite storage",
+  "results": "Private completed runs; browser-reported, server-validated; no mid-run resume"
+}
