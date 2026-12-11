@@ -521,7 +521,7 @@ Reject missing or extra fields, invalid UUIDs, and owner overrides.
   [game/pause/Game Over template](templates/survival.html).
 - Hosted implementation: [Worker routing](hosting/worker.mjs),
   [D1 account API](hosting/accounts.mjs),
-  [ordered migrations](hosting/drizzle), and
+  [ordered migrations](drizzle), and
   [retained Site configuration](hosting/hosting.json). The
   [build script](hosting/build.mjs) bundles the actual source and assets into
   ignored `dist/`; it no longer depends on an excluded hosting checkout for
@@ -560,3 +560,43 @@ Reject missing or extra fields, invalid UUIDs, and owner overrides.
   environments, caches, runtime data, generated output, and credentials.
   GitHub publication and Site deployment are separate steps; record their real
   commit/PR/CI and release evidence only when performed.
+
+### Work record
+
+- Implemented the local account API, server-protected pages, private results,
+  account forms/settings, and Game Over reporting. The hosted Worker uses the
+  same account contract with D1. User identity comes from the server session;
+  password hashes and hashed opaque session tokens stay on the server.
+- Review found and fixed an unknown-starting-account attribution bug and two
+  concurrency bugs around password changes. Conditional database writes now
+  reject an in-flight login using an old password and a concurrent password
+  change whose proof became stale. Tests reproduce these cases using real
+  SQLite requests and controlled write boundaries.
+- Complete `.venv/bin/python check.py` passed with Python 3.12.14: Black,
+  Pylint, **95 non-browser tests and 145 Chromium tests**, plus **21 Node
+  API/build/reporter tests**. The native account journey earns **660 points and
+  one kill**, loses a committed save response, retries the same UUID, and sees
+  one saved run; a second account sees no history. The later migration-location
+  regression case increases the Node total to **22** and passes with the rest
+  of that suite. No new learner play observation or test explanation is claimed.
+- Published the actual FPS source, tests, account backends, licensed modules,
+  and hosting build on `codex/creative-project-accounts`. Initial source commit:
+  `cc76a53ce303f6405cf8cf73ddb8f5f833c67d8c`.
+  [Draft PR #3](https://github.com/LucasBurgo/my-rps/pull/3) targets `main`;
+  [its original CI run](https://github.com/LucasBurgo/my-rps/actions/runs/48793798063)
+  and the [push run](https://github.com/LucasBurgo/my-rps/actions/runs/48793732320)
+  both succeeded. No merge has been performed.
+- Version 4 deployed successfully at the hosting layer but **failed the live
+  signup check** with HTTP 503, so it was rejected as the demonstrated release.
+  The D1 binding existed without tables: migrations were nested below `hosting/`
+  and packaged outside the native helper's discovery location. No user accounts
+  or results had been created. Moved the unchanged, unapplied SQL to root
+  `drizzle/` and include it under `dist/.openai/drizzle/`; a regression assertion
+  now checks both locations. This is a packaging correction; game and account
+  rules remain unchanged.
+- Rejected version 4 identity: hosting source
+  `d03ef9c375f5300c766c98ebb3b3ffa5752480d6`; saved version
+  `appgprj_6b13a8d26bdc8191acff542911f752b7~appgver_cbb0f2f6cbf08191bb19a36158514da4`;
+  deployment `appgdep_6b1bfd61b0b88191a692d99915e0199c`. Its real guest-browser
+  check passed Start, initial M1911 HUD, movement, shooting/reload, Garand wall
+  purchase, switching, and pause/resume; that did not establish working signup.

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { test } from 'node:test';
 
 const source = await readFile(new URL('../../dist/server/index.js', import.meta.url), 'utf8');
@@ -54,6 +54,12 @@ test('packaged release metadata identifies the selected baseline and the account
   const response = await get('/release.json');
   assert.equal(response.status, 200);
   const release = await response.json();
-  assert.equal(release.version, 4);
+  assert.equal(release.version, 5);
   assert.equal(release.baseline_public_version, 3);
+});
+
+test('database migrations use the hosting discovery paths in source and artifact', async () => {
+  const expected = ['0001_users.sql', '0002_sessions.sql', '0003_results.sql', '0004_rate_limits.sql', '0005_results_owner_created.sql'];
+  assert.deepEqual((await readdir(new URL('../../drizzle/', import.meta.url))).sort(), expected);
+  assert.deepEqual((await readdir(new URL('../../dist/.openai/drizzle/', import.meta.url))).sort(), expected);
 });

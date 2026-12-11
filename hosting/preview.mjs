@@ -10,11 +10,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 mkdirSync(join(root, 'instance'), { recursive: true });
 const sqlite = new DatabaseSync(join(root, 'instance', 'host-preview.sqlite3'));
 sqlite.exec('PRAGMA foreign_keys=ON; CREATE TABLE IF NOT EXISTS preview_migrations(name TEXT PRIMARY KEY)');
-for (const name of readdirSync(join(root, 'hosting', 'drizzle')).sort()) {
+for (const name of readdirSync(join(root, 'drizzle')).sort()) {
   if (sqlite.prepare('SELECT name FROM preview_migrations WHERE name=?').get(name)) continue;
   sqlite.exec('BEGIN');
   try {
-    sqlite.exec(readFileSync(join(root, 'hosting', 'drizzle', name), 'utf8'));
+    sqlite.exec(readFileSync(join(root, 'drizzle', name), 'utf8'));
     sqlite.prepare('INSERT INTO preview_migrations(name) VALUES(?)').run(name);
     sqlite.exec('COMMIT');
   } catch (error) { sqlite.exec('ROLLBACK'); throw error; }

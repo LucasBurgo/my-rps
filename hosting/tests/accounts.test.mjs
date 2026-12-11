@@ -10,7 +10,7 @@ import { accountRequest, passwordHash } from '../accounts.mjs';
 export function database() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec('PRAGMA foreign_keys=ON');
-  const directory = new URL('../drizzle/', import.meta.url);
+  const directory = new URL('../../drizzle/', import.meta.url);
   for (const file of readdirSync(directory).sort()) sqlite.exec(readFileSync(new URL(file, directory), 'utf8'));
   const db = {
     sqlite,

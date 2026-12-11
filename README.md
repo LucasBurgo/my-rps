@@ -9,9 +9,9 @@ publication to appear at that same link.
 
 The verified public baseline is **version 3**, including the latest finger and
 weapon-handling polish recorded in [FPS-011](SPEC.md#fps-011-continuous-fingers-and-weapon-specific-handling).
-**Version 4** is the account-enabled release being prepared from this repository.
+**Version 5** is the account-enabled release being prepared from this repository.
 Its release evidence must identify the tested source and successful deployment
-before it replaces version 3 as the demonstrated version.
+before it replaces version 3 as the demonstrated version. The version 4 account candidate was rejected by the live signup check; its migration packaging is corrected in version 5.
 
 The default launcher now opens **Last Post**, its own game with a start screen.
 On this Windows laptop, double-click **Play Last Post** on the desktop. It starts
@@ -161,7 +161,7 @@ pnpm build
 embeds the game assets, and bundles [the Worker](hosting/worker.mjs) and
 [hosted account API](hosting/accounts.mjs). Output is regenerated in ignored
 `dist/`: `server/index.js`, `.openai/hosting.json`, and ordered database
-migrations copied from [hosting/drizzle](hosting/drizzle). The manifest retains
+migrations under `.openai/drizzle/`, copied from root [drizzle](drizzle). The manifest retains
 the existing Site ID and binds its persistent D1 database as `DB`.
 
 To preview the exact packaged server locally after building, run `pnpm preview`

@@ -45,7 +45,7 @@ await addAssets(join(root, 'static', 'survival'));
 await addAssets(join(root, 'static', 'vendor', 'three'));
 let release;
 try { release = JSON.parse(await readFile(join(root, 'RELEASE.json'), 'utf8')); }
-catch (error) { if (error.code !== 'ENOENT') throw error; release = { version: 4, baseline_public_version: 3 }; }
+catch (error) { if (error.code !== 'ENOENT') throw error; release = { version: 5, baseline_public_version: 3 }; }
 
 // Only the verified dist child above is replaced. Source and runtime data stay intact.
 await rm(output, { recursive: true, force: true });
@@ -66,7 +66,7 @@ await build({
 const manifest = JSON.parse(await readFile(join(root, 'hosting', 'hosting.json'), 'utf8'));
 if (!manifest.project_id || manifest.d1 !== 'DB' || manifest.static) throw new Error('Expected the retained Worker Site with DB binding.');
 await writeFile(join(output, '.openai', 'hosting.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-await cp(join(root, 'hosting', 'drizzle'), join(output, 'drizzle'), { recursive: true });
+await cp(join(root, 'drizzle'), join(output, '.openai', 'drizzle'), { recursive: true });
 const worker = await import(`data:text/javascript;base64,${Buffer.from(await readFile(join(output, 'server', 'index.js'))).toString('base64')}`);
 if (typeof worker.default.fetch !== 'function') throw new Error('Worker must export default.fetch');
 console.log(`Built ${Object.keys(assets).length} embedded routes, Worker, and ordered database migrations in ${output}`);

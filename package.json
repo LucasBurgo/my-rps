@@ -1,6 +1,6 @@
 {
   "name": "last-post-survival",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": true,
   "packageManager": "pnpm@11.25.0",
   "type": "module",
